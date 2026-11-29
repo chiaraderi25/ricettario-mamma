@@ -1,0 +1,6 @@
+# Opzionale: escludi file di lavoro di grandi dimensioni
+# Ricettario_14.06_revisione_parziale 2.docx
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
