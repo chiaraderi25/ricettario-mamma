@@ -5,13 +5,16 @@
    ========================================================================== */
 
 :root {
-  --bg-primary: #FAF6F0;
+  --bg-primary: #F6F1F9;
+  --bg-stripe-alt: #EAE0F2;
+  --bg-poster: #F5ECE6;
   --bg-card: #FFFFFF;
   --bg-card-subtle: #FFFDF9;
   --bg-card-hover: #FAF6FC;
   --text-main: #2C2520;
   --text-secondary: #6B5E55;
   --text-muted: #8E8278;
+  --accent-plum-deep: #3B1E4A;
   --accent-terracotta: #5E3A73;
   --accent-terracotta-hover: #4A2C5C;
   --accent-terracotta-light: #F3EEF7;
@@ -19,11 +22,12 @@
   --accent-sage-dark: #4F705B;
   --accent-sage-light: #EDF3EF;
   --accent-warm-gold: #DDA136;
-  --border-color: #E8DFD5;
-  --border-light: #F2EBE2;
+  --border-color: #E3D8EA;
+  --border-light: #EFE8F4;
   
+  --font-display: 'Bebas Neue', 'Oswald', sans-serif;
+  --font-condensed: 'Oswald', sans-serif;
   --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-script: 'Great Vibes', 'Playfair Display', cursive;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   
   --shadow-sm: 0 2px 8px rgba(44, 37, 32, 0.05);
@@ -55,9 +59,13 @@ html {
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-primary);
-  background-image: url('assets/bg-pattern.svg');
-  background-repeat: repeat;
-  background-size: 480px 480px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--bg-primary) 0px,
+    var(--bg-primary) 68px,
+    var(--bg-stripe-alt) 68px,
+    var(--bg-stripe-alt) 136px
+  );
   color: var(--text-main);
   line-height: 1.6;
   overflow-x: hidden;
@@ -76,32 +84,53 @@ body {
 }
 
 /* ==========================================================================
-   HERO / INTRO SECTION
+   HERO / POSTER RETRO-EDITORIALE
    ========================================================================== */
 .hero-header {
-  padding: 24px 20px 20px 20px;
+  padding: 20px 16px 14px 16px;
   text-align: center;
   position: relative;
+}
+
+.hero-poster {
+  background-color: var(--bg-poster);
+  border-radius: 18px;
+  padding: 26px 20px 22px 20px;
+  margin: 0 auto 20px auto;
+  max-width: 440px;
+  border: 1px solid #E2D5DD;
+  box-shadow: 0 14px 36px rgba(59, 30, 74, 0.11);
+  position: relative;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.85rem, 11.5vw, 4.35rem);
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--accent-plum-deep);
+  line-height: 0.94;
+  margin-bottom: 14px;
+  letter-spacing: 2px;
 }
 
 .hero-cover-wrapper {
   position: relative;
   width: 100%;
-  max-width: 320px;
-  margin: 0 auto 20px auto;
-  border-radius: var(--radius-lg);
+  margin: 0 auto;
+  border-radius: 2px;
   overflow: hidden;
-  box-shadow: var(--shadow-lg);
-  border: 4px solid #FFFFFF;
-  background-color: #FAF2E8;
-  aspect-ratio: 3/4;
+  background-color: #EAE0D8;
+  aspect-ratio: 4 / 3;
 }
 
 .hero-cover-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 62%;
   display: block;
+  filter: sepia(0.14) saturate(1.06) contrast(1.03) brightness(1.01);
   transition: transform 0.5s ease;
 }
 
@@ -109,36 +138,54 @@ body {
   transform: scale(1.02);
 }
 
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background-color: var(--accent-terracotta-light);
-  color: var(--accent-terracotta);
-  padding: 6px 14px;
-  border-radius: var(--radius-full);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.5px;
+.hero-poster-sub {
+  font-family: var(--font-display);
+  font-size: clamp(2.45rem, 10vw, 3.85rem);
+  font-weight: 400;
   text-transform: uppercase;
+  color: var(--accent-plum-deep);
+  line-height: 0.95;
+  letter-spacing: 2.5px;
+  margin-top: 14px;
   margin-bottom: 12px;
 }
 
-.hero-title {
-  font-family: var(--font-script);
-  font-size: 3.1rem;
-  font-weight: 400;
-  color: var(--text-main);
-  line-height: 1.15;
-  margin-bottom: 6px;
-  letter-spacing: 0.5px;
+.hero-poster-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px 0 4px;
 }
 
-.hero-subtitle {
-  font-size: 1rem;
-  color: var(--text-secondary);
-  margin-bottom: 22px;
-  font-weight: 400;
+.hero-poster-meta {
+  font-family: var(--font-condensed);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 1.35;
+  color: var(--accent-plum-deep);
+  text-transform: uppercase;
+}
+
+.poster-sparkles {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--accent-plum-deep);
+  flex-shrink: 0;
+}
+
+.poster-sparkles .sparkle-lg {
+  width: 16px;
+  height: 16px;
+}
+
+.poster-sparkles .sparkle-sm {
+  width: 10px;
+  height: 10px;
+  opacity: 0.45;
+  transform: translateY(-6px);
 }
 
 /* Quick Action Buttons (Random & Favorites) */
@@ -190,11 +237,11 @@ body {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(250, 246, 240, 0.96);
+  background: rgba(246, 241, 249, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   padding: 12px 20px 10px 20px;
-  border-bottom: 1px solid rgba(232, 223, 213, 0.6);
+  border-bottom: 1px solid rgba(227, 216, 234, 0.8);
 }
 
 .search-input-wrapper {
@@ -487,9 +534,13 @@ body {
   bottom: 0;
   z-index: 100;
   background-color: var(--bg-primary);
-  background-image: url('assets/bg-pattern.svg');
-  background-repeat: repeat;
-  background-size: 480px 480px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--bg-primary) 0px,
+    var(--bg-primary) 68px,
+    var(--bg-stripe-alt) 68px,
+    var(--bg-stripe-alt) 136px
+  );
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   display: none;
@@ -517,7 +568,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(250, 246, 240, 0.96);
+  background: rgba(246, 241, 249, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   padding: 12px 18px;
@@ -931,8 +982,8 @@ body {
    RESPONSIVE (Tablet / Desktop enhancements)
    ========================================================================== */
 @media (min-width: 600px) {
-  .hero-title {
-    font-size: 3.8rem;
+  .hero-poster {
+    padding: 32px 28px 26px 28px;
   }
   .recipes-list {
     gap: 14px;
