@@ -692,7 +692,7 @@
     } else if (cat.includes('Liquori')) {
       return `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 22h8"></path><path d="M12 11v11"></path><path d="M19 3H5l7 8 7-8z"></path></svg>`;
     } else if (cat.includes('Antipasti')) {
-      return `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16a8 8 0 0 1-16 0z"></path><path d="M9 21h6"></path><path d="M12 13l4-8"></path><circle cx="8" cy="9" r="1.5"></circle></svg>`;
+      return `<img src="assets/icon-antipasti.png" alt="Antipasti" class="category-icon-img">`;
     }
     // Default
     return `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16a8 8 0 0 1-16 0z"></path><path d="M9 21h6"></path></svg>`;
