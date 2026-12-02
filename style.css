@@ -116,12 +116,13 @@ body {
 
 .hero-cover-wrapper {
   position: relative;
-  width: 100%;
+  width: 76%;               /* leggermente più stretta rispetto ai bordi del poster */
+  max-width: 230px;         /* limite massimo su schermi più grandi */
   margin: 0 auto;
   border-radius: 2px;
   overflow: hidden;
   background-color: #EAE0D8;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 4;
 }
 
 .hero-cover-img {
