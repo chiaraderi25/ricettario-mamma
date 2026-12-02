@@ -328,7 +328,7 @@
     "title": "NIDI DI RONDINE",
     "subtitle": "",
     "category": "Primi Piatti",
-    "image": "assets/image2.jpeg",
+    "image": null,
     "ingredients": [
       "Ingredienti per i nidi di rondine al forno",
       "10 fogli lasagna all’uovo (già pronte)",
@@ -352,7 +352,7 @@
     "title": "ORECCHIETTE",
     "subtitle": "",
     "category": "Primi Piatti",
-    "image": null,
+    "image": "assets/image2.jpeg",
     "ingredients": [
       "400 g farina di semola rimacinata",
       "200 ml di acqua",

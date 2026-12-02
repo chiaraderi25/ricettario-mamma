@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <rect width="64" height="64" rx="16" fill="#FAF6F0"/>
-  <circle cx="32" cy="32" r="26" fill="#C86D51"/>
+  <circle cx="32" cy="32" r="26" fill="#5E3A73"/>
   <!-- Lemon & Leaf icon -->
   <path d="M32 16 C22 24 22 40 32 48 C42 40 42 24 32 16 Z" fill="#E5A93C"/>
   <path d="M32 16 C34 12 39 10 43 11 C43 15 40 19 36 20 Z" fill="#6B8E78"/>

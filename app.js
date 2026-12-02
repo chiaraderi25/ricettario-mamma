@@ -14,7 +14,6 @@
   let onlyFavorites = false;
   let favorites = new Set();
   let wakeLock = null;
-  let currentFontScale = 1.0;
 
   // Selettori DOM
   const elements = {
@@ -35,8 +34,6 @@
     btnDetailFav: document.getElementById('btnDetailFav'),
     btnDetailShare: document.getElementById('btnDetailShare'),
     btnWakeLock: document.getElementById('btnWakeLock'),
-    btnFontDec: document.getElementById('btnFontDec'),
-    btnFontInc: document.getElementById('btnFontInc'),
     toast: document.getElementById('toast')
   };
 
@@ -382,23 +379,15 @@
           ${imgSection}
         </header>
 
-        <!-- Barra strumenti lettura & cucina -->
-        <div class="recipe-tools-bar">
-          <div class="tool-wake-info">
-            <span>Dimensione testo:</span>
-          </div>
-          <div class="font-size-adjuster">
-            <button type="button" class="btn-font-size" id="btnFontDecInner">A-</button>
-            <button type="button" class="btn-font-size" id="btnFontIncInner">A+</button>
-          </div>
-        </div>
-
         <!-- Sezione Ingredienti -->
         <div class="detail-section-card">
           <div class="detail-section-header">
             <h2 class="detail-section-title">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-terracotta)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+                <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+                <path d="M9 12l2 2 4-4"></path>
+                <line x1="9" y1="17" x2="15" y2="17"></line>
               </svg>
               Ingredienti
             </h2>
@@ -499,12 +488,6 @@
       }
     }
 
-    // Pulsanti font size interni
-    const decInner = document.getElementById('btnFontDecInner');
-    const incInner = document.getElementById('btnFontIncInner');
-    if (decInner) decInner.addEventListener('click', () => adjustFontSize(-0.1));
-    if (incInner) incInner.addEventListener('click', () => adjustFontSize(0.1));
-
     // Pulsante indietro a fondo pagina
     const backBtm = document.getElementById('btnBackBottomInner');
     if (backBtm) {
@@ -578,12 +561,6 @@
         elements.btnWakeLock.title = 'Attiva schermo sempre acceso per cucinare';
       }
     }
-  }
-
-  // --- RIDIMENSIONAMENTO TESTO ---
-  function adjustFontSize(delta) {
-    currentFontScale = Math.min(1.4, Math.max(0.85, currentFontScale + delta));
-    document.documentElement.style.setProperty('--step-font-scale', `${currentFontScale.toFixed(2)}rem`);
   }
 
   // --- CONDIVISIONE ---
@@ -678,10 +655,6 @@
 
     // Pulsante Wake Lock (Schermo attivo)
     elements.btnWakeLock.addEventListener('click', toggleWakeLock);
-
-    // Pulsanti Font Dec / Inc nella top bar
-    if (elements.btnFontDec) elements.btnFontDec.addEventListener('click', () => adjustFontSize(-0.1));
-    if (elements.btnFontInc) elements.btnFontInc.addEventListener('click', () => adjustFontSize(0.1));
   }
 
   // --- TOAST NOTIFICATIONS ---
@@ -699,7 +672,7 @@
   // --- ICONE & HELPERS SVG ---
   function getHeartIcon(filled) {
     if (filled) {
-      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="#C86D51" stroke="#C86D51" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`;
+      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="#5E3A73" stroke="#5E3A73" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`;
     }
     return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`;
   }
@@ -710,15 +683,19 @@
       return `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11h16a1 1 0 0 1 1 1v1a7 7 0 0 1-7 7H10a7 7 0 0 1-7-7v-1a1 1 0 0 1 1-1z"></path><line x1="8" y1="5" x2="8" y2="8"></line><line x1="12" y1="4" x2="12" y2="8"></line><line x1="16" y1="5" x2="16" y2="8"></line></svg>`;
     } else if (cat.includes('Dolci') || cat.includes('Biscotti')) {
       return `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"></path><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"></path><path d="M2 21h20"></path><line x1="12" y1="7" x2="12" y2="11"></line><circle cx="12" cy="5" r="1"></circle></svg>`;
+    } else if (cat.includes('macchina del pane')) {
+      return `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="2"></rect><path d="M7 11c0-2 2.2-3 5-3s5 1 5 3v4H7v-4z"></path><line x1="8" y1="18" x2="10" y2="18"></line><line x1="14" y1="18" x2="16" y2="18"></line></svg>`;
     } else if (cat.includes('Pane') || cat.includes('Pizza')) {
       return `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 9 9"></path><circle cx="9" cy="9" r="1.5"></circle><circle cx="14" cy="14" r="1.5"></circle><circle cx="14" cy="9" r="1"></circle></svg>`;
     } else if (cat.includes('Secondi')) {
-      return `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><line x1="3" y1="12" x2="7" y2="12"></line><line x1="17" y1="12" x2="21" y2="12"></line></svg>`;
+      return `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18"></path><path d="M5 18a7 7 0 0 1 14 0"></path><line x1="12" y1="8" x2="12" y2="11"></line><circle cx="12" cy="7" r="1"></circle></svg>`;
     } else if (cat.includes('Liquori')) {
       return `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 22h8"></path><path d="M12 11v11"></path><path d="M19 3H5l7 8 7-8z"></path></svg>`;
+    } else if (cat.includes('Antipasti')) {
+      return `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16a8 8 0 0 1-16 0z"></path><path d="M9 21h6"></path><path d="M12 13l4-8"></path><circle cx="8" cy="9" r="1.5"></circle></svg>`;
     }
-    // Default (Antipasti/Altro)
-    return `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2v20M18 2v20M10 2v6a2 2 0 0 0 2 2 2 2 0 0 0 2-2V2"></path></svg>`;
+    // Default
+    return `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16a8 8 0 0 1-16 0z"></path><path d="M9 21h6"></path></svg>`;
   }
 
   function escapeHtml(str) {

@@ -1,20 +1,20 @@
 /* ==========================================================================
    RICETTARIO DI FABIOLA - STILE EDITORIALE MOBILE-FIRST
    Color Palette: Warm Paper (#FAF6F0), Charcoal (#2C2520), 
-                  Terracotta (#C86D51), Salvia (#6B8E78)
+                  Plum Purple (#5E3A73 / #F3EEF7), Salvia (#6B8E78)
    ========================================================================== */
 
 :root {
   --bg-primary: #FAF6F0;
   --bg-card: #FFFFFF;
   --bg-card-subtle: #FFFDF9;
-  --bg-card-hover: #FDF8F3;
+  --bg-card-hover: #FAF6FC;
   --text-main: #2C2520;
   --text-secondary: #6B5E55;
   --text-muted: #8E8278;
-  --accent-terracotta: #C86D51;
-  --accent-terracotta-hover: #B3583E;
-  --accent-terracotta-light: #F9EFEA;
+  --accent-terracotta: #5E3A73;
+  --accent-terracotta-hover: #4A2C5C;
+  --accent-terracotta-light: #F3EEF7;
   --accent-sage: #6B8E78;
   --accent-sage-dark: #4F705B;
   --accent-sage-light: #EDF3EF;
@@ -35,7 +35,6 @@
   --radius-full: 9999px;
   
   --content-max-width: 720px;
-  --step-font-scale: 1rem;
 }
 
 /* Base Reset & Box Sizing */
@@ -237,7 +236,7 @@ body {
 
 .search-input:focus {
   border-color: var(--accent-terracotta);
-  box-shadow: 0 0 0 3px rgba(200, 109, 81, 0.15);
+  box-shadow: 0 0 0 3px rgba(94, 58, 115, 0.15);
 }
 
 .search-clear-btn {
@@ -660,51 +659,6 @@ body {
   display: block;
 }
 
-/* Tooling Toolbar (Keep Awake & Font Resizer) */
-.recipe-tools-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  padding: 10px 16px;
-  border-radius: var(--radius-md);
-  margin-bottom: 24px;
-  box-shadow: var(--shadow-sm);
-  font-size: 0.88rem;
-}
-
-.tool-wake-info {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--text-secondary);
-  font-weight: 500;
-}
-
-.font-size-adjuster {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.btn-font-size {
-  background: var(--bg-primary);
-  border: 1px solid var(--border-color);
-  padding: 4px 10px;
-  border-radius: var(--radius-sm);
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--text-main);
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.btn-font-size:hover {
-  background: var(--accent-terracotta-light);
-  color: var(--accent-terracotta);
-}
-
 /* Section Box Styling */
 .detail-section-card {
   background-color: var(--bg-card);
@@ -863,7 +817,7 @@ body {
 
 .step-body {
   flex: 1;
-  font-size: var(--step-font-scale);
+  font-size: 1.02rem;
   line-height: 1.7;
   color: var(--text-main);
 }
@@ -914,7 +868,7 @@ body {
   border-radius: var(--radius-full);
   font-size: 1rem;
   font-weight: 600;
-  box-shadow: 0 4px 14px rgba(200, 109, 81, 0.35);
+  box-shadow: 0 4px 14px rgba(94, 58, 115, 0.35);
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -922,7 +876,7 @@ body {
 .btn-back-bottom:hover, .btn-back-bottom:active {
   background-color: var(--accent-terracotta-hover);
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(200, 109, 81, 0.45);
+  box-shadow: 0 6px 18px rgba(94, 58, 115, 0.45);
 }
 
 /* Toast Notification (Copy Link, Wake Lock, etc.) */
